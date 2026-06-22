@@ -533,7 +533,7 @@ def ensure_owner():
     users_col.insert_one({
         'name': 'Owner',
         'email': 'owner@diplomanotes.com',
-        'phone': '1234567890',
+        'phone': '8294255694',
         'password': generate_password_hash('owner123', method='pbkdf2:sha256'),
         'role': 'owner',
         'created_at': datetime.utcnow(),
@@ -542,7 +542,7 @@ def ensure_owner():
 
 ensure_owner()
 
-
-if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
 
